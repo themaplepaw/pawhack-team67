@@ -1,86 +1,149 @@
-# pawhack-team67
-# [Project Name]
+# 🐾 PawPal – Pet Care Dashboard
 
-> One sentence: what does this app do and who is it for?
+A full-featured React + Supabase pet care web app. Track your pet's meals, weight, health records, medications, activities, reminders, and smart devices — all in one place.
 
-**PawHack · Team 67 · 18 June 2026**
-GitHub: [github.com/TheMaplePaw/pawhack-team67](https://github.com/TheMaplePaw/pawhack-team67)
+**Live stack:** React 18 · TypeScript · Vite · React Router v6 (HashRouter) · Supabase · Recharts · Lucide React · date-fns
 
 ---
 
-## The Team
+## Features
 
-| Name | Role on the day |
-|------|----------------|
-| [Name 1] | [e.g. Builder / Designer / Pitcher] |
-| [Name 2] | [e.g. Builder / Designer / Pitcher] |
-| [Name 3] | [e.g. Builder / Designer / Pitcher] |
-
----
-
-## The Problem
-
-> What pet-market pain point did you tackle? Who feels it, and why does it matter?
-
-[2–3 sentences describing the problem you chose to solve.]
+- **Dashboard** — daily summary cards, calorie & activity progress, weight trend chart, reminders, alerts, devices overview
+- **Pets** — multi-pet support, photo upload, allergy & medical condition tracking
+- **Meal Planner** — 7-day meal plan, calorie calculator, food stock tracking, per-meal logging
+- **Health** — weight log with chart, health records, medication tracking
+- **Activity** — weekly bar chart, log walks/runs/play with distance and steps
+- **Reminders** — overdue/upcoming view, repeat rules, one-click completion
+- **Devices** — smart feeder, water bowl, GPS collar, temperature sensor cards with live metadata
+- **Alerts** — severity-filtered alert feed with mark-read and delete
+- **Settings** — theme toggle (light/dark), display name, clear demo data
+- **Demo mode** — loads a sample Golden Retriever (Milo) with full data so you can explore immediately
 
 ---
 
-## The Solution
+## Quick Start
 
-> What did you build? How does it solve the problem?
+### 1. Create a Supabase project
 
-[2–3 sentences describing your app and its core value.]
+1. Go to [supabase.com](https://supabase.com) and create a new project.
+2. In the SQL Editor, paste the entire contents of `supabase/schema.sql` and run it.
+3. Copy your **Project URL** and **anon/public key** from Project Settings → API.
 
----
-
-## Live Demo
-
-🔗 [your-app-url.com](https://your-app-url.com)
-
-> If the live link is down, a screen recording is in `/demo/demo.mp4`
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | [e.g. React / Next.js / plain HTML+JS] |
-| Backend / API | [e.g. Node + Express / Supabase / Firebase] |
-| Database | [e.g. Supabase Postgres / Firebase / none] |
-| AI tools used | [e.g. Claude, v0.dev, Cursor] |
-| Hosting | [e.g. Vercel / Netlify / Render] |
-
----
-
-## How to Run Locally
+### 2. Configure environment variables
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/TheMaplePaw/pawhack-team67
-cd pawhack-team67
+cp .env.example .env.local
+```
 
-# 2. Install dependencies
+Edit `.env.local`:
+```
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-key
+```
+
+> **Security note:** The anon key is safe to expose in a browser app — Supabase's Row Level Security (RLS) policies ensure every user can only access their own data. Never put your `service_role` key in client-side code.
+
+### 3. Install and run
+
+```bash
 npm install
-
-# 3. Set up environment variables
-cp .env.example .env
-# Fill in your API keys in .env
-
-# 4. Start the dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-> **Any required API keys or environment variables:**
-> - `[ENV_VAR_NAME]` — [what it's for and where to get it]
+Open [http://localhost:5173/pet-care-dashboard/](http://localhost:5173/pet-care-dashboard/)
 
 ---
 
-## Notes
+## Deploying to GitHub Pages
 
-> Anything the host or judges should know — known bugs, features you ran out of time for, or things you're proud of.
+### Step 1: Enable GitHub Pages
 
-[Optional — delete this section if nothing to add.]
+In your repository → Settings → Pages → set Source to **GitHub Actions**.
+
+### Step 2: Add repository secrets
+
+In Settings → Secrets and variables → Actions, add:
+
+| Secret name | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase anon key |
+
+### Step 3: Push to main
+
+The `.github/workflows/deploy.yml` workflow will build and deploy automatically on every push to `main`.
+
+Your app will be available at:
+```
+https://<your-username>.github.io/pet-care-dashboard/
+```
+
+> **Important:** Update `vite.config.ts` `base` field if your repository name differs from `pet-care-dashboard`.
+
+---
+
+## Project Structure
+
+```
+pawpal/
+├── src/
+│   ├── components/
+│   │   ├── common/       # Shared UI components
+│   │   └── layout/       # AppShell, Sidebar, TopBar, BottomNavigation
+│   ├── contexts/         # AuthContext, PetContext, ThemeContext
+│   ├── lib/              # Supabase client
+│   ├── pages/            # One file per route
+│   ├── services/         # All Supabase queries (never in components)
+│   ├── styles/           # globals.css with CSS variables
+│   ├── types/            # All TypeScript interfaces
+│   └── main.tsx          # App entry + router
+├── supabase/
+│   └── schema.sql        # Full DB schema + RLS policies + storage
+└── .github/
+    └── workflows/
+        └── deploy.yml    # GitHub Pages CI/CD
+```
+
+---
+
+## Adding Your Own Pet
+
+1. Sign up with your email.
+2. Click **Add Pet** on the Pets page.
+3. Fill in your pet's details — name, species, breed, weight, allergies.
+4. Optionally upload a photo (JPEG/PNG/WebP, max 5 MB).
+5. Navigate to Meal Planner and create a plan.
+
+Or load the **Demo Data** from the Dashboard to explore with a pre-populated Golden Retriever called Milo.
+
+---
+
+## Customising
+
+### Changing the calorie target
+The daily calorie target is set per meal plan. A rough guideline for dogs is `body weight (kg) × 40` kcal/day for maintenance. Always consult your vet.
+
+### Adding more food items
+Go to the Meal Planner and use the food selector. Foods are per-user — add them via the Supabase table editor or extend the UI with a food management page.
+
+### Theming
+All colours are CSS custom properties in `src/styles/globals.css`. Edit the `:root` and `[data-theme='dark']` blocks to customise the palette.
+
+---
+
+## Tech Decisions
+
+| Decision | Reason |
+|---|---|
+| HashRouter | GitHub Pages doesn't support HTML5 history; hash routing avoids 404s |
+| CSS variables (no CSS-in-JS) | Zero runtime cost, easy theme switching via `data-theme` attr |
+| Service layer | All Supabase calls in `src/services/` — components stay clean |
+| Promise.all on dashboard | Parallel queries cut dashboard load time significantly |
+| Demo flag in localStorage | Prevents duplicate inserts if the user refreshes mid-load |
+| Signed URLs for photos | 1-hour expiry keeps photos private even with guessed paths |
+
+---
+
+## License
+
+MIT — use freely for personal or commercial projects.
